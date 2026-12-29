@@ -25,19 +25,24 @@ An IoT medicine box that reminds patients at dose time, checks whether medicine 
 
 Estimated cost: about ₹1,000, excluding delivery, soldering and spare parts.
 
-## Planned Wiring
+## Wiring (Final Pin Map)
 
-| Part | ESP32 pin |
+| Component | ESP32 pin |
 | --- | --- |
+| HX711 DT | GPIO 16 |
+| HX711 SCK | GPIO 4 |
+| Morning switch | GPIO 32 |
+| Noon switch | GPIO 33 |
+| Night switch | GPIO 25 |
+| Bottle switch | GPIO 26 |
 | Outer lid switch | GPIO 27 |
-| Morning / Noon / Night switches | GPIO 13 / 14 / 18 |
-| Liquid bottle switch | GPIO 32 |
-| Buzzer | GPIO 25 |
-| Green / Red LED (through 220 Ω) | GPIO 26 / 33 |
-| HX711 DT / SCK | GPIO 16 / 4 |
-| HX711 VCC / GND | 3.3V / GND |
+| Buzzer | GPIO 14 |
+| Green LED | GPIO 13 |
+| Red LED | GPIO 23 |
+| HX711 VCC | 3.3V |
+| HX711 GND | GND |
 
-Connect each switch between its pin and GND, and use `INPUT_PULLUP`.
+Connect each switch's COM to GND and NO to its pin, and use `INPUT_PULLUP`. Use a 220 Ω resistor with each LED. Use a 3.3V-compatible active buzzer module (VCC to 3.3V, GND to GND, I/O to GPIO 14).
 
 ## Software
 
